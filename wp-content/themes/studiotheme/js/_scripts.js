@@ -1,0 +1,217 @@
+jQuery(document).ready(function () {
+
+
+
+    if (jQuery("#back-to-top").length) {
+        var scrollTrigger = 100, // px
+            backToTop = function () {
+                var scrollTop = jQuery(window).scrollTop();
+                if (scrollTop > scrollTrigger) {
+                    jQuery("#back-to-top").addClass("show");
+                } else {
+                    jQuery("#back-to-top").removeClass("show");
+                }
+            };
+        backToTop();
+        jQuery(window).on("scroll", function () {
+            backToTop();
+        });
+        jQuery("#back-to-top").on("click", function (e) {
+            e.preventDefault();
+            jQuery("html,body").animate({
+                scrollTop: 0,
+            },
+                700
+            );
+        });
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    if (jQuery("header").length) {
+        var scrollTrigger = 100, // px
+            activeTop = function () {
+                var scrollTop = jQuery(window).scrollTop();
+                if (scrollTop > scrollTrigger) {
+                    jQuery("header").addClass("active");
+                } else {
+                    jQuery("header").removeClass("active");
+                }
+            };
+        activeTop();
+        jQuery(window).on("scroll", function () {
+            activeTop();
+        });
+    }
+
+    // slider with image and content
+    var nav = jQuery('.tm-slider-for').slick({
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        arrows: true,
+        asNavFor: '.tm-slider-nav',
+        draggable: true,
+        fade: true,
+        speed: 500,
+        infinite: false,
+        autoplay: false,
+        dots: false,
+
+
+    });
+
+    // slider navigation
+    var nav2 = jQuery('.tm-slider-nav').slick({
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        arrows: true,
+
+        dots: false,
+        asNavFor: '.tm-slider-for',
+        fade: true,
+        speed: 500,
+        infinite: false,
+        autoplay: false,
+        // prevArrow: '<div class="slick-nav next-arrow ">right<svg><use xlink:href="#circle"></svg></div>',
+
+    });
+
+
+
+    // slider with image and content
+    // var nav = jQuery('.tm-slider-for').slick({
+
+    //     slidesToShow: 1,
+    //     slidesToScroll: 1,
+    //     arrows: false,
+    //     fade: false,
+    //     asNavFor: '.tm-slider-nav',
+    //     draggable: true,
+    //     fade: true,
+    //     speed: 500,
+    //     infinite: false,
+    //     autoplay: false,
+    // });
+    //slfor.slick('slickGoTo',2);
+
+    // var nav2 = jQuery('.tm-slider-nav').slick({
+    //     slidesToShow: 1,
+    //     slidesToScroll: 1,
+    //     arrows: true,
+    //     dots: true,
+    //     asNavFor: '.tm-slider-for',
+    //     fade: true,
+    //     speed: 500,
+    //     infinite: false,
+    //     autoplay: false,
+    // });
+
+
+
+    jQuery('.our-tool-slider').slick({
+        adaptiveHeight: true,
+        arrows: false,
+        dots: false,
+        speed: 500,
+        cssEase: 'linear',
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        autoplay: true,
+        autoplaySpeed: 7000,
+        infinite: true,
+        speed: 500,
+        fade: true,
+        cssEase: 'linear',
+        lazyLoad: 'ondemand',
+        lazyLoadBuffer: 0,
+        pauseOnHover: false,
+
+    });
+
+
+
+});
+
+
+
+
+jQuery(document).ready(function ($) {
+    let currentAudio = null;
+    let currentButton = null;
+
+    function formatTime(seconds) {
+        const minutes = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${minutes}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    $('.play-button').on('click', function () {
+        const id = $(this).data('id');
+        const audio = document.getElementById('track' + id);
+        const button = $(this);
+        const timeDisplay = $('#time-track' + id);
+        const durationDisplay = $('#duration-track' + id);
+
+        if (currentAudio && currentAudio !== audio) {
+            currentAudio.pause();
+            currentButton.text('▶️');
+        }
+
+        if (audio.paused) {
+            audio.play();
+            button.text('⏸️');
+        } else {
+            audio.pause();
+            button.text('▶️');
+        }
+
+        currentAudio = audio;
+        currentButton = button;
+
+        audio.ontimeupdate = function () {
+            timeDisplay.text(formatTime(audio.currentTime));
+        };
+
+        // Update the total duration when metadata is loaded
+        if (audio.readyState >= 1) {
+            durationDisplay.text(formatTime(audio.duration));
+        } else {
+            audio.onloadedmetadata = function () {
+                durationDisplay.text(formatTime(audio.duration));
+            };
+        }
+    });
+
+    $('.volume-slider').on('input', function () {
+        const id = $(this).data('id');
+        const audio = document.getElementById('track' + id);
+        audio.volume = $(this).val();
+    });
+
+    $('.mute-button').on('click', function () {
+        const id = $(this).data('id');
+        const audio = document.getElementById('track' + id);
+        const volumeControl = $(this).siblings('.volume-slider');
+        
+        if (audio.muted) {
+            audio.muted = false;
+            volumeControl.css('opacity', '1');
+        } else {
+            audio.muted = true;
+            volumeControl.css('opacity', '0.5');
+        }
+    });
+});
